@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.RegisterController">
+   <children>
+      <HBox alignment="CENTER_RIGHT" layoutX="66.0" layoutY="74.0" prefHeight="40.0" prefWidth="224.0">
+         <children>
+            <Label fx:id="icono1">
+               <padding>
+                  <Insets right="10.0" />
+               </padding>
+            </Label>
+            <TextField fx:id="tfNombreApellidos" prefHeight="30.0" prefWidth="192.0" promptText="Nombre y apellidos" />
+         </children></HBox>
+      <HBox alignment="CENTER_RIGHT" layoutX="66.0" layoutY="114.0" prefHeight="40.0" prefWidth="224.0">
+         <children>
+            <Label fx:id="icono2" textAlignment="CENTER">
+               <padding>
+                  <Insets right="10.0" />
+               </padding>
+            </Label>
+            <TextField fx:id="tfUsuario" prefHeight="30.0" prefWidth="192.0" promptText="Usuario" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_RIGHT" layoutX="66.0" layoutY="154.0" prefHeight="40.0" prefWidth="224.0">
+         <children>
+            <Label fx:id="icono3">
+               <padding>
+                  <Insets right="10.0" />
+               </padding></Label>
+            <TextField fx:id="tfEmail" prefHeight="30.0" prefWidth="192.0" promptText="Email" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_RIGHT" layoutX="66.0" layoutY="191.0" prefHeight="40.0" prefWidth="224.0">
+         <children>
+            <Label fx:id="icono4">
+               <padding>
+                  <Insets right="10.0" />
+               </padding>
+            </Label>
+            <PasswordField fx:id="tfContrasenha" prefHeight="30.0" prefWidth="192.0" promptText="Contraseña" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_RIGHT" layoutX="66.0" layoutY="231.0" prefHeight="40.0" prefWidth="224.0">
+         <children>
+            <Label fx:id="icono5">
+               <padding>
+                  <Insets right="10.0" />
+               </padding>
+            </Label>
+            <PasswordField fx:id="tfConfContrasenha" prefHeight="30.0" prefWidth="192.0" promptText="Confirmar contraseña" />
+         </children>
+      </HBox>
+      <Label alignment="CENTER" layoutX="66.0" layoutY="14.0" prefHeight="60.0" prefWidth="224.0" text="Registro">
+         <font>
+            <Font size="32.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="409.0" fitWidth="305.0" layoutX="292.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@img/layout/imagen_logo.png" />
+         </image></ImageView>
+      <Button layoutX="66.0" layoutY="298.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="224.0" text="Registrarse" />
+      <Button layoutX="66.0" layoutY="357.0" mnemonicParsing="false" onAction="#pulsarVolverAlLogin" prefHeight="26.0" prefWidth="224.0" text="Volver al login" />
+      <Label fx:id="lblError" layoutX="66.0" layoutY="271.0" prefHeight="18.0" prefWidth="224.0" />
+      <Label alignment="CENTER" layoutX="378.0" layoutY="276.0" text="¡Comienza tu experiencia&#10;en Bella Pizza!" textAlignment="CENTER" />
+   </children>
+</AnchorPane>
