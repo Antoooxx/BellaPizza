@@ -29,7 +29,7 @@ public class LoginController {
     @FXML private Label icono1;
     @FXML private Label icono2;
 
-    private UsuarioDAO usuarioDAO = new UsuarioDAO(new ConexionBD());
+    private final UsuarioDAO usuarioDAO = new UsuarioDAO(new ConexionBD());
 
 
 
@@ -42,12 +42,12 @@ public class LoginController {
     String interfazPrincipal = "principal-view.fxml";
     int widthPrincipal = 600;
     int heightPrincipal = 400;
-    String titlePrincipal = "Inicio";
+    String titlePrincipal = "Inicio - Cliente";
 
-//    String interfazPrincipal = "principal-view.fxml";
-//    int widthPrincipal = 600;
-//    int heightPrincipal = 400;
-//    String titlePrincipal = "Inicio";
+    String interfazPropietario = "propietario-view.fxml";
+    int widthPropietario = 600;
+    int heightPropietario = 400;
+    String titlePropietario = "Inicio - Propietario";
 
 
 
@@ -70,14 +70,18 @@ public class LoginController {
         ue.setContrasenha(pass);
 
 
+        // Si los datos son correctos
         if (comprobarDatos(ue)) {
 
+            // Si es propietario, cambia a la interfaz de propietario
             if (usuarioDAO.esPropietario(ue)) {
 
-//                cambiarEscena();
-            }
+                cambiarEscena(actionEvent, interfazPropietario, widthPropietario, heightPropietario, titlePropietario);
 
-            cambiarEscena(actionEvent, interfazPrincipal, widthPrincipal, heightPrincipal, titlePrincipal);
+            } else {
+
+                cambiarEscena(actionEvent, interfazPrincipal, widthPrincipal, heightPrincipal, titlePrincipal);
+            }
         } else {
 
             lblError.setText("Usuario o contraseña incorrectos");
@@ -92,6 +96,8 @@ public class LoginController {
 
         cambiarEscena(actionEvent, interfazRegister, widthRegister, heightRegister, titleRegister);
     }
+
+
 
 
 

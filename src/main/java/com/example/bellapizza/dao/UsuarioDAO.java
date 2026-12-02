@@ -31,9 +31,12 @@ public class UsuarioDAO {
 
         ResultSet rs = ps.executeQuery();
 
-        ps.close();
 
-        return rs.next();
+        try {
+            return rs.next();
+        } finally {
+            rs.close();
+            ps.close();        }
     }
 
 
@@ -47,9 +50,13 @@ public class UsuarioDAO {
 
         ResultSet rs = ps.executeQuery();
 
-        ps.close();
 
         // Devuelve true si el usuario es propietario
-        return rs.getString(1).equalsIgnoreCase("propietario");
+        try {
+            return rs.getString(1).equalsIgnoreCase("propietario");
+        } finally {
+            rs.close();
+            ps.close();
+        }
     }
 }
