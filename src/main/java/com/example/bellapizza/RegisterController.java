@@ -1,5 +1,8 @@
 package com.example.bellapizza;
 
+import com.example.bellapizza.dao.UsuarioDAO;
+import com.example.bellapizza.entities.UsuarioEntity;
+import com.example.bellapizza.util.ConexionBD;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,6 +17,7 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class RegisterController {
 
@@ -30,6 +34,8 @@ public class RegisterController {
     @FXML private Label icono3;
     @FXML private Label icono4;
     @FXML private Label icono5;
+
+    private final UsuarioDAO usuarioDAO = new UsuarioDAO(new ConexionBD());
 
 
 
@@ -58,8 +64,40 @@ public class RegisterController {
         cambiarEscena(actionEvent, interfazLogin, widthLogin, heightLogin, titleLogin);
     }
 
+    @FXML
+    public void pulsarRegistrarse(ActionEvent actionEvent) throws IOException, SQLException {
+
+        UsuarioEntity ue = new UsuarioEntity();
 
 
+    }
+
+
+
+
+    private boolean comprobarDatos() throws SQLException {
+
+        String nombre = tfNombreApellidos.getText();
+        String usuario = tfUsuario.getText();
+        String email = tfEmail.getText();
+        String pass1 = tfContrasenha.getText();
+        String pass2 = tfConfContrasenha.getText();
+
+        boolean datosOk = false;
+
+        // Si los datos tienen la longitud adecuada, comprueba
+        if (nombre.length() <= 100 && usuario.length() <= 50 && email.length() < 100 && pass1.length() < 20 && pass1.equals(pass2)) {
+
+            UsuarioEntity ue = new UsuarioEntity();
+
+            ue.setUsuario(usuario);
+
+            // Si no existe el usuario introducido, devuelve true
+            datosOk = !usuarioDAO.existeUsuario(ue);
+        }
+
+        return datosOk;
+    }
 
     private FontIcon crearIcono(FontAwesomeSolid tipo) {
         FontIcon icono = new FontIcon(tipo);

@@ -18,8 +18,6 @@ public class UsuarioDAO {
 
     public boolean existeUsuario(UsuarioEntity ue) throws SQLException {
 
-        boolean existe = false;
-
         String sql = "select usuario, password from tUsuarios where usuario = ? and password = ?";
 
         Connection con = conexionBD.abrirConexion();
@@ -31,32 +29,23 @@ public class UsuarioDAO {
 
         ResultSet rs = ps.executeQuery();
 
-
-        try {
-            return rs.next();
-        } finally {
-            rs.close();
-            ps.close();        }
+        return rs.next();
     }
 
 
     public boolean esPropietario(UsuarioEntity ue) throws SQLException {
 
-        String sql = "select tipo from tUsuarios";
+        String sql = "select tipo from tUsuarios where usuario = ?";
 
         Connection con = conexionBD.abrirConexion();
 
         PreparedStatement ps = con.prepareStatement(sql);
 
+        ps.setString(1, ue.getUsuario());
+
         ResultSet rs = ps.executeQuery();
 
-
         // Devuelve true si el usuario es propietario
-        try {
-            return rs.getString(1).equalsIgnoreCase("propietario");
-        } finally {
-            rs.close();
-            ps.close();
-        }
+        return rs.next() && rs.getString("tipo").equalsIgnoreCase("propietario");
     }
 }

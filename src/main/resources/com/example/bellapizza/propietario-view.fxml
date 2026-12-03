@@ -6,5 +6,6 @@
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.PropietarioController">
    <children>
       <Label layoutX="194.0" layoutY="191.0" text="ola k tal propietario eres el mejor guapo" />
+      <Button layoutX="274.0" layoutY="231.0" mnemonicParsing="false" onAction="#pulsarVolver" text="Volver" />
    </children>
 </AnchorPane>
