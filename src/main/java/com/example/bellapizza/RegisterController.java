@@ -67,7 +67,7 @@ public class RegisterController {
     @FXML
     public void pulsarRegistrarse(ActionEvent actionEvent) throws IOException, SQLException {
 
-        UsuarioEntity ue = new UsuarioEntity();
+        UsuarioEntity ue = new UsuarioEntity(); // hola
 
 
     }
